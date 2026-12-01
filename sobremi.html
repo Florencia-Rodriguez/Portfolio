@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Sobre Florencia Rodriguez, diseñadora de imagen y sonido: producción y postproducción audiovisual." />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Sobre mí — Portfolio Florencia Rodriguez" />
+    <meta property="og:description" content="Sobre Florencia Rodriguez, diseñadora de imagen y sonido: producción y postproducción audiovisual." />
+    <title>Sobre mí — Portfolio Florencia Rodriguez</title>
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Rubik:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="sobremi.css" />
+    <link rel="stylesheet" href="flores.css" />
+  </head>
+
+  <body>
+    <!-- Navegación -->
+    <header class="nav">
+      <div class="nav-in mono">
+        <a class="brand" href="index.html">Florencia Rodriguez</a>
+        <!-- Botón hamburguesa: solo se ve en celulares (lo activa sobremi.js) -->
+        <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="menu" id="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li class="sep">✦</li>
+          <li><a href="cortos.html">Cortometrajes</a></li>
+          <li class="sep">✦</li>
+          <li><a href="fotografias.html">Fotografías</a></li>
+          <li class="sep">✦</li>
+          <li><a href="sobremi.html" class="on" aria-current="page">Sobre mí</a></li>
+          <li class="sep">✦</li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="bar" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <!-- Flores en marco: solo en los bordes; las del GIF se conservan (los nombres sm-* son de ESTA página) -->
+      <div class="flora flora-pantalla" data-flores data-cantidad="30" data-cantidad-movil="14" data-semilla="21"
+           data-centro=".sm-stage" data-conservar=".sm-fig" data-conservar-margen="180" data-evitar-margen="30"
+           data-evitar="#smTitle, .sm-overline, .prelude, .sm-lead, .sm-sub, .sm-scene-h, .sm-scene p, .sm-list, .sm-exp, .sm-ticker"
+           aria-hidden="true"></div>
+
+      <section class="sm" aria-labelledby="smTitle">
+        <div class="prelude mono">
+          <span>Portfolio / 004</span><span>Sobre mí ✦ Fig. 01</span>
+        </div>
+
+        <div class="sm-stage" id="smStage">
+          <p class="overline mono sm-overline">Diseñadora de Imagen y Sonido</p>
+
+          <!-- Título: las letras se animan solas. Si querés otro título, cambialo acá -->
+          <h1 class="serif sm-title" id="smTitle">Sobre mí</h1>
+
+
+          <figure class="sm-fig" id="smFig">
+            <div class="sm-fig-in" id="smFigIn">
+              <div class="sm-frame" id="smFrame">
+                <img
+                  class="sm-gif"
+                  id="smGif"
+                  src="assets/gift/02.GIF"
+                  alt=""
+                  decoding="async"
+                />
+                <canvas class="sm-freeze" id="smFreeze" aria-hidden="true"></canvas>
+                <span class="sm-tag sm-rec mono" aria-hidden="true"><span class="sm-dot">●</span> Rec</span>
+                <span class="sm-tag sm-tc mono" id="smTc" aria-hidden="true">00:00:00:00</span>
+              </div>
+              <figcaption class="sm-cap mono">
+                <span id="smScene" aria-hidden="true">Esc. 01 / 03</span>
+                <button class="sm-pause" id="smPause" type="button" aria-pressed="false">Pausar animación</button>
+              </figcaption>
+            </div>
+          </figure>
+
+          <p class="sm-lead">Del concepto a la pantalla, dando forma a cada proyecto.</p>
+          <p class="sm-sub">
+            Producción y postproducción audiovisual integral.
+          </p>
+
+          <div class="sm-scenes">
+            <!-- 
+              <h2 class="sm-scene-h mono"><span class="sm-n">01</span><span class="sm-name">Quién soy</span></h2>
+              <p>              </p>
+            </article> -->
+
+            <article class="sm-scene">
+              <h2 class="sm-scene-h mono"><span class="sm-n">02</span><span class="sm-name">Habilidades</span></h2>
+              <ul class="sm-list">
+                <li>Fotografía</li>
+                <li>Edición fotografica y de video</li>
+                <li>Manejo de cámara, lentes y luces</li>
+                <li>Coordinación técnico-artística</li>  
+                <li>Planificación integral de producción</li>
+                <li>Gestión de cronograma, logistica y recursos</li>
+                  <li>Dirección de arte</li>
+                <li>Resolución de problemas y adaptabilidad</li>
+              </ul>
+            </article>
+
+            <article class="sm-scene">
+              <h2 class="sm-scene-h mono"><span class="sm-n">03</span><span class="sm-name">Software</span></h2>
+              <ul class="sm-list sm-list--mono sm-list--cols">
+                <li>Adobe Premiere Pro</li>
+                <li>Adobe After Effects</li>
+                <li>Lightroom - Photoshop</li>
+                <li>Adobe Audition</li>
+                <li>Cap Cut</li>
+                <li>Figma</li>
+                <li>Microsoft Office y Google Workspace</li>
+              </ul>
+            </article>
+
+            <section class="sm-exp" aria-labelledby="smExpTitle">
+              <h2 class="sm-exp-h mono" id="smExpTitle">Experiencia</h2>
+              <ul class="sm-exp-list">
+                <li><span class="sm-when mono">Actualmente</span><span>Ayudante de Cátedra en "Introducción a la programación" - UBA</span></li>
+                <!-- <li><span class="sm-when mono">2022 — 2026</span><span> Lift Operator · Palisades, California, EEUU</span></li> -->
+              </ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <div class="sm-ticker" id="smTicker" role="region" aria-label="Disciplinas en las que trabajo">
+        <div class="sm-ticker-track" id="smTrack">
+          <ul>
+            <li>Producción</li>
+            <li>Dirección</li>
+            <li>Montaje</li>
+            <li>Edición</li>
+            <li>Ficción</li>
+            <li>Documental</li>
+            <li>Diseño</li>
+            <li>Sonido</li>
+            <li>Rodaje</li>
+            <li>Casting</li>
+          </ul>
+        </div>
+      </div>
+
+      <!--
+        <p class="mono sm-end-tag">Fin ✦ Créditos</p>
+        <h2 class="serif sm-end-title" id="smEndTitle">Gracias por mirar</h2>
+        <div class="sm-end-links">
+          <a class="sm-link mono" href="cortos.html">Ver cortometrajes →</a>
+          <a class="sm-link mono" href="fotografias.html">Ver fotografías →</a>
+          <a class="sm-link mono" href="contacto.html">Contacto →</a>
+        </div>
+      </section>
+      -->
+    </main>
+
+    <footer class="mono">
+      <span>© 2026 Florencia Rodriguez</span><span>✦</span>
+    </footer>
+
+    <script src="sobremi.js" defer></script>
+    <script src="flores.js" defer></script>
+  </body>
+</html>

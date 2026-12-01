@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Cortometrajes de Florencia Rodriguez: ficción, documental y proyectos audiovisuales." />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Cortometrajes — Portfolio Florencia Rodriguez" />
+    <meta property="og:description" content="Cortometrajes de Florencia Rodriguez: ficción, documental y proyectos audiovisuales." />
+    <title>Cortometrajes — Portfolio Florencia Rodriguez</title>
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Rubik:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="cortos.css" />
+    <link rel="stylesheet" href="flores.css" />
+  </head>
+
+  <body>
+    <!-- Navegación -->
+    <header class="nav">
+      <div class="nav-in mono">
+        <a class="brand" href="index.html">Florencia Rodriguez</a>
+        <!-- Botón hamburguesa: solo se ve en celulares (lo activa cortos.js) -->
+        <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="menu" id="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li class="sep">✦</li>
+          <li><a href="cortos.html" class="on" aria-current="page">Cortometrajes</a></li>
+          <li class="sep">✦</li>
+          <li><a href="fotografias.html">Fotografías</a></li>
+          <li class="sep">✦</li>
+          <li><a href="sobremi.html">Sobre mí</a></li>
+          <li class="sep">✦</li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="bar" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <!-- Flores: solo en los bordes de la pantalla. La zona central (la vista visible) queda siempre libre.
+           Opciones: cantidad, semilla (cambia el acomodo), tamaño, etc. Ver flores.js -->
+      <div class="flora flora-pantalla" data-flores data-cantidad="12" data-cantidad-movil="5" data-semilla="33"
+           data-tamano="80,170" data-centro=".view:not([hidden])" aria-hidden="true"></div>
+
+      <section id="cartelera" class="view">
+        <div class="prelude mono">
+          <span>Portfolio / 002</span><span>Clickea sobre el poster para reproducir ↓</span>
+        </div>
+        <p class="overline mono">Mis proyectos audiovisuales ✦ 2022 — 2026</p>
+        <h1 class="serif" id="hTitle">Cortometrajes</h1>
+        <p class="lead">
+          Una selección de proyectos audiovisuales que forman parte de mi recorrido. Algunos ya fueron estrenados y reconocidos en festivales, mientras que otros se encuentran actualmente en postproducción.
+
+        </p>
+        <div class="grid" id="grid"></div>
+        <noscript><p class="lead">Para ver los cortometrajes necesitás tener JavaScript activado en tu navegador.</p></noscript>
+      </section>
+
+      <section id="detalle" class="view" hidden>
+        <button class="back mono" id="back" type="button">← Volver a Cortometrajes</button>
+
+        <div class="dhead">
+          <div class="mono" id="dNum"></div>
+          <h2 class="serif" id="dTitle"></h2>
+          <div class="chips" id="dChips"></div>
+        </div>
+
+        <!-- El iframe de YouTube lo crea cortos.js al abrir un corto -->
+        <div class="player" id="player"></div>
+
+        <div class="info">
+          <article>
+            <div id="dAwardsBox">
+              <h3>Reconocimiento</h3>
+              <ul class="awards" id="dAwards"></ul>
+            </div>
+
+            <div id="dSynBox">
+              <h3>Sinopsis</h3>
+              <div class="syn" id="dSyn"></div>
+            </div>
+
+            <div id="dNotesBox">
+              <h3>Notas de creación:</h3>
+              <div class="syn" id="dNotes"></div>
+            </div>
+
+            <a class="yt mono" id="dLink" href="#" target="_blank" rel="noopener noreferrer">Ver en YouTube ↗</a>
+          </article>
+          <aside id="dRol">
+            <h3>Mi rol</h3>
+            <p class="rol-name" id="dRolName"></p>
+            <p class="rol-text" id="dRolText"></p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mono">
+      <span>© 2026 Florencia Rodriguez</span><span>✦</span>
+    </footer>
+
+    <script src="cortos.js"></script>
+    <script src="flores.js"></script>
+  </body>
+</html>

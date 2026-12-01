@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Contacto de Florencia Rodriguez, diseñadora de imagen y sonido: correo y WhatsApp." />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Contacto — Portfolio Florencia Rodriguez" />
+    <meta property="og:description" content="Contacto de Florencia Rodriguez, diseñadora de imagen y sonido: correo y WhatsApp." />
+    <title>Contacto — Portfolio Florencia Rodriguez</title>
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Rubik:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="contacto.css" />
+    <link rel="stylesheet" href="flores.css">
+  </head>
+
+  <body>
+    <header class="nav">
+      <div class="nav-in mono">
+        <a class="brand" href="index.html">Florencia Rodriguez</a>
+        <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="menu" id="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li class="sep">✦</li>
+          <li><a href="cortos.html">Cortometrajes</a></li>
+          <li class="sep">✦</li>
+          <li><a href="fotografias.html">Fotografías</a></li>
+          <li class="sep">✦</li>
+          <li><a href="sobremi.html">Sobre mí</a></li>
+          <li class="sep">✦</li>
+          <li><a href="contacto.html" class="on" aria-current="page">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="bar" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <!-- Flores en marco: solo en los bordes, con las del GIF conservadas -->
+      <div class="flora flora-pantalla" data-flores data-cantidad="17" data-cantidad-movil="14" data-semilla="11"
+           data-centro=".ct-stage, .ct-more-links" data-conservar=".ct-fig" data-conservar-margen="180" data-evitar-margen="30"
+           data-evitar="#ctTitle, .ct-overline, .prelude, .ct-lead, .ct-text, .ct-label, .ct-big, .ct-hint, .ct-actions, .ct-ig, .ct-more-tag, .ct-more-links"
+           aria-hidden="true"></div>
+
+      <section class="ct" aria-labelledby="ctTitle">
+        <div class="prelude mono">
+          <span>Portfolio / 005</span><span>Contacto ✦ Hoja de llamado</span>
+        </div>
+
+        <div class="ct-stage">
+          <p class="overline mono ct-overline">Diseñadora de Imagen y Sonido</p>
+          <h1 class="serif ct-title" id="ctTitle">Contacto</h1>
+
+          <p class="ct-lead">¿Tenés un proyecto en mente?</p>
+
+          <div class="ct-text">
+            <p>Escribime para colaborar o consultar por un proyecto. Respondo lo antes posible.
+            </p>
+            <p class="ct-state mono" id="ctState" hidden><span class="ct-dot" aria-hidden="true">●</span> <span id="ctStateText"></span></p>
+          </div>
+
+          <figure class="ct-fig" id="ctFig">
+            <div class="ct-fig-in" id="ctFigIn">
+              <div class="ct-frame" id="ctFrame">
+                <img
+                  class="ct-gif"
+                  id="ctGif"
+                  src="assets/gift/01.GIF"
+                  alt="Mujer con anteojos de sol y vestido blanco, apoyada entre rosas rojas en un jardín, con trazos de colores animados sobre la imagen"
+                  decoding="async"
+                />
+                <canvas class="ct-freeze" id="ctFreeze" aria-hidden="true"></canvas>
+                <span class="ct-tag ct-rec mono" aria-hidden="true"><span class="ct-dot">●</span> Rec</span>
+                <span class="ct-tag ct-fignum mono" aria-hidden="true">Fig. 02</span>
+              </div>
+              <figcaption class="ct-cap mono">
+                <span aria-hidden="true">Esc. — Contacto</span>
+                <button class="ct-pause" id="ctPause" type="button" aria-pressed="false">Pausar animación</button>
+              </figcaption>
+            </div>
+          </figure>
+
+  
+          <div class="ct-rows" id="ctRows">
+            <div class="ct-row" id="ctMailRow" hidden>
+              <p class="ct-label mono">Correo</p>
+              <a class="ct-big" id="ctMailLink" target="_blank" rel="noopener noreferrer"></a>
+              <p class="ct-hint mono" id="ctMailHint">Se abre en Gmail ↗</p>
+              <div class="ct-actions">
+                <button class="ct-btn mono" id="ctMailCopy" type="button">Copiar</button>
+                <a class="ct-btn mono" id="ctMailApp">Usar mi app de correo</a>
+              </div>
+            </div>
+
+            <div class="ct-row" id="ctPhoneRow" hidden>
+              <p class="ct-label mono">WhatsApp / Teléfono</p>
+              <a class="ct-big" id="ctPhoneLink" target="_blank" rel="noopener noreferrer"></a>
+              <p class="ct-hint mono" id="ctPhoneHint">Se abre en WhatsApp ↗</p>
+              <div class="ct-actions">
+                <button class="ct-btn mono" id="ctPhoneCopy" type="button">Copiar</button>
+                <a class="ct-btn mono" id="ctPhoneCall">Llamar</a>
+              </div>
+            </div>
+
+            <div class="ct-row ct-row--ig" id="ctIgRow" hidden>
+              <p class="ct-label mono">Instagram</p>
+              <a class="ct-ig" id="ctIgLink" target="_blank" rel="noopener noreferrer">
+                <svg class="ct-ig-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="3" y="3" width="18" height="18" rx="5.2" />
+                  <circle cx="12" cy="12" r="4.1" />
+                  <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                <span id="ctIgName"></span>
+                <span class="ct-sr"> en Instagram (se abre en una pestaña nueva)</span>
+              </a>
+              <p class="ct-hint mono" id="ctIgHint">Se abre en Instagram ↗</p>
+            </div>
+
+            <div class="ct-row ct-row--extra" id="ctExtraRow" hidden>
+              <p class="ct-label mono">También en</p>
+              <ul class="ct-extra" id="ctExtra"></ul>
+            </div>
+
+            <p class="ct-empty mono" id="ctEmpty" hidden>Próximamente: estoy preparando esta sección.</p>
+          </div>
+        </div>
+        <p class="ct-sr" id="ctStatus" role="status" aria-live="polite"></p>
+
+        <noscript><p class="lead">Para ver los datos de contacto necesitás tener JavaScript activado en tu navegador.</p></noscript>
+      </section>
+
+
+      <section class="ct-more" aria-label="Seguir recorriendo el portfolio">
+        <p class="mono ct-more-tag">Seguir mirando</p>
+        <div class="ct-more-links">
+          <a class="ct-btn mono" href="cortos.html">Cortometrajes →</a>
+          <a class="ct-btn mono" href="fotografias.html">Fotografías →</a>
+          <a class="ct-btn mono" href="sobremi.html">Sobre mí →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mono">
+      <span>© 2026 Florencia Rodriguez</span><span>✦</span>
+    </footer>
+
+    <script src="contacto.js"></script>
+    <script src="flores.js"></script>
+  </body>
+</html>

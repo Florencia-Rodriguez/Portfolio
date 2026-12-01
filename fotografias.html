@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Fotografías de Florencia Rodriguez: editorial y moda, retratos, dirección de arte y backstage." />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Fotografías — Portfolio Florencia Rodriguez" />
+    <meta property="og:description" content="Fotografías de Florencia Rodriguez: editorial y moda, retratos, dirección de arte y backstage." />
+    <title>Fotografías — Portfolio Florencia Rodriguez</title>
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Rubik:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="flores.css" />
+    <link rel="stylesheet" href="fotografias.css" />
+  </head>
+
+  <body>
+    <!-- Navegación -->
+    <header class="nav">
+      <div class="nav-in mono">
+        <a class="brand" href="index.html">Florencia Rodriguez</a>
+        <!-- Botón hamburguesa: solo se ve en celulares (lo activa fotografias.js) -->
+        <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="menu" id="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li class="sep">✦</li>
+          <li><a href="cortos.html">Cortometrajes</a></li>
+          <li class="sep">✦</li>
+          <li><a href="fotografias.html" class="on" aria-current="page">Fotografías</a></li>
+          <li class="sep">✦</li>
+          <li><a href="sobremi.html">Sobre mí</a></li>
+          <li class="sep">✦</li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="bar" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <!-- Flores: cubren toda la pantalla bajo la barra de navegación, esquivando los textos de data-evitar -->
+      <div class="flora flora-pantalla" data-flores data-cantidad="20" data-cantidad-movil="14" data-semilla="7"
+           data-evitar="#hTitle, .overline, .prelude, .lead" aria-hidden="true"></div>
+      <section id="galeria" class="view" aria-labelledby="hTitle">
+        <div class="prelude mono">
+          <span>Portfolio / 003</span><span>Elegí una pila para abrirla ✦</span>
+        </div>
+        <p class="overline mono">Imagen fija ✦ Retrato ✦ Dirección de arte</p>
+        <h1 class="serif" id="hTitle">Fotografías</h1>
+        <p class="lead">
+          Una selección de imágenes fijas que acompañan mi trabajo audiovisual: luz, composición y dirección de arte.
+          Cada pila es una colección: abrila, recorrela en perspectiva y tocá la foto central para verla completa.
+        </p>
+
+        <!-- Archivo: flores y pilas de Polaroids (las genera fotografias.js) -->
+        <div class="arch" id="arch">
+          <div class="piles" id="piles" role="list" aria-label="Colecciones de fotografías"></div>
+        </div>
+
+        <noscript><p class="lead">Para ver las fotografías necesitás tener JavaScript activado en tu navegador.</p></noscript>
+      </section>
+    </main>
+
+    <!-- Galería de la colección: se abre sobre el archivo, que queda detrás desenfocado -->
+    <div class="gx" id="gx" role="dialog" aria-modal="true" aria-labelledby="gxTitle" hidden>
+      <div class="gx-scrim" aria-hidden="true"></div>
+      <div class="gx-body" id="gxBody">
+        <div class="gx-head">
+          <div>
+            <p class="gx-kicker mono" id="gxKicker"></p>
+            <h2 class="gx-title" id="gxTitle"></h2>
+            <p class="col-desc" id="colDesc"></p>
+          </div>
+          <button class="gx-close mono" id="gxClose" type="button" aria-label="Cerrar colección y volver al archivo">Cerrar ✕</button>
+        </div>
+
+        <!-- Galería 3D estilo Cover Flow -->
+        <div class="cf" id="cf" role="region" aria-roledescription="carrusel" aria-label="Galería de fotografías">
+          <div class="cf-stage" id="stage">
+            <div class="cf-track" id="track"></div>
+            <p class="cf-empty mono" id="cfEmpty" hidden>Esta colección todavía no tiene fotografías.</p>
+          </div>
+          <button class="cf-arrow prev" id="prev" type="button" aria-label="Fotografía anterior">←</button>
+          <button class="cf-arrow next" id="next" type="button" aria-label="Fotografía siguiente">→</button>
+
+          <div class="cf-info" id="cfInfo" hidden>
+            <div class="cf-meta" aria-live="polite">
+              <div>
+                <h2 class="cf-title" id="cfTitle"></h2>
+                <p class="cf-caption" id="cfCaption"></p>
+              </div>
+              <div class="cf-count mono" id="cfCount"></div>
+            </div>
+            <div class="cf-progress" aria-hidden="true"><i id="cfProgress"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visor de fotografías (lightbox) -->
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de fotografías" hidden>
+      <div class="lb-top" data-backdrop>
+        <span class="lb-count mono" id="lbCount" aria-live="polite"></span>
+        <button class="lb-close mono" id="lbClose" type="button" aria-label="Cerrar visor">Cerrar ✕</button>
+      </div>
+      <div class="lb-stage" id="lbStage" data-backdrop>
+        <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Fotografía anterior">←</button>
+        <img class="lb-img" id="lbImg" alt="" />
+        <p class="lb-missing mono" id="lbMissing" hidden>Imagen no disponible</p>
+        <button class="lb-nav next" id="lbNext" type="button" aria-label="Fotografía siguiente">→</button>
+      </div>
+      <div class="lb-foot" id="lbFoot" data-backdrop>
+        <p class="lb-title" id="lbTitle"></p>
+        <p class="lb-caption" id="lbCaption"></p>
+      </div>
+    </div>
+
+    <footer class="mono">
+      <span>© 2026 Florencia Rodriguez</span><span>✦</span>
+    </footer>
+
+    <script src="flores.js"></script>
+    <script src="fotografias.js"></script>
+  </body>
+</html>
