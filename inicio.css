@@ -828,3 +828,90 @@ html.lenis body {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Menú superior (mismo diseño que Cortometrajes y Fotografías).
+   Va fijo arriba, encima del hero, así que no mueve nada de la portada.
+   --nav-h es el alto del menú: se usa para que los textos de la portada
+   no queden tapados por él.
+   ========================================================================== */
+:root {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --nav-h: 54px;
+}
+.mono {
+  font: 400 clamp(0.75rem, 1vw, 0.9rem) / 1.4 var(--mono);
+  text-transform: uppercase;
+}
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.nav-in {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--page-padding);
+}
+.brand {
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.85;
+}
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-sm);
+  row-gap: var(--space-xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu a {
+  color: var(--gray);
+  text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.3s var(--cubic),
+    border-color 0.3s var(--cubic);
+}
+.menu a:hover {
+  color: var(--pink);
+}
+.menu a.on {
+  color: var(--pink);
+  border-color: var(--pink);
+}
+.menu .sep {
+  color: var(--pink);
+  opacity: 0.8;
+}
+
+/* Los textos de arriba de la portada bajan para no quedar tapados por el menú */
+.nona-hero-prelude,
+.nona-hero-date {
+  top: calc(var(--nav-h) + var(--space-sm));
+}
+
+/* CELULAR: sin menú superior. La navegación son los botones grandes de la portada.
+   IMPORTANTE: esta consulta debe ser igual a MOBILE_QUERY en inicio.js y a la de más arriba. */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 520px) {
+  .nav {
+    display: none;
+  }
+  .nona-hero-date {
+    top: var(--space-sm);
+  }
+}

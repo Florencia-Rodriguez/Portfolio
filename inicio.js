@@ -1,6 +1,13 @@
 (function () {
-  const MOBILE_QUERY =
-    "(max-width: 767px), (pointer: coarse) and (max-height: 520px)";
+  /* ==========================================================================
+     CELULARES: la portada arranca directo en la pantalla del menú
+     (video borroso de fondo + "Conoceme un poco más"). Sin intro ni scroll,
+     y sin necesitar las librerías de animación.
+     En compu/tablet queda el efecto con scroll de siempre.
+     Para cambiar qué cuenta como "celular", editá la consulta de abajo.
+     ========================================================================== */
+  // ¡Debe ser igual a la media query del final de inicio.css!
+  const MOBILE_QUERY = "(max-width: 767px), (pointer: coarse) and (max-height: 520px)";
   const mobileMQ = window.matchMedia ? window.matchMedia(MOBILE_QUERY) : null;
   const MOBILE = !!(mobileMQ && mobileMQ.matches);
 
@@ -9,8 +16,7 @@
     const onModeChange = function () {
       window.location.reload();
     };
-    if (mobileMQ.addEventListener)
-      mobileMQ.addEventListener("change", onModeChange);
+    if (mobileMQ.addEventListener) mobileMQ.addEventListener("change", onModeChange);
     else if (mobileMQ.addListener) mobileMQ.addListener(onModeChange);
   }
 
