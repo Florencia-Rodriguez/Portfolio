@@ -1,10 +1,3 @@
-/* ==========================================================================
-   sobremi.css — Página "Sobre mí"
-   La primera parte (variables, fondo, navegación, título y pie) es la misma
-   base visual que el resto del sitio. La composición propia de esta página
-   está al final y todas sus clases empiezan con "sm-".
-   ========================================================================== */
-
 :root {
   --space-xs: 8px;
   --space-sm: 16px;
@@ -35,8 +28,8 @@
 }
 html {
   box-sizing: border-box;
-  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
-    env(safe-area-inset-left, 0px);
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
   scroll-padding-top: env(safe-area-inset-top, 0px);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -70,17 +63,9 @@ body::after {
   opacity: 0.18;
   background:
     linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.025) 1px,
-      transparent 1px
-    );
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: 32px 32px;
-  -webkit-mask-image: radial-gradient(
-    circle at center,
-    #000,
-    transparent 78%
-  );
+  -webkit-mask-image: radial-gradient(circle at center, #000, transparent 78%);
   mask-image: radial-gradient(circle at center, #000, transparent 78%);
 }
 main,
@@ -749,18 +734,6 @@ article.sm-scene:nth-of-type(even) {
   outline-offset: 3px;
 }
 
-/* ==========================================================================
-   FLORES (componente compartido: flores.css + flores.js)
-   El estilo de las flores vive en flores.css, así se ve igual en todo el sitio.
-   Lo que esta página aporta:
-   - <main> tiene position:relative y z-index (arriba), por eso las flores (z-index:-1)
-     quedan detrás del título, el GIF y los textos, pero encima del fondo.
-   - Ningún contenedor del contenido tiene fondo opaco: no tapan las flores.
-   - El contenedor <div class="flora" data-flores ...> está en sobremi.html y sus
-     opciones (cantidad, semilla, zonas libres) se cambian ahí, con atributos data-*.
-   ========================================================================== */
-
-/* Tablets y celulares: la composición pasa a una sola columna, con el GIF debajo del título */
 @media (max-width: 1023px) {
   .sm-stage {
     --sm-fs: clamp(4.5rem, 24vw, 14rem);
@@ -829,7 +802,13 @@ article.sm-scene:nth-of-type(even) {
    Celulares: tipografía más compacta (el título era muy grande en pantallas chicas)
    ========================================================================== */
 @media (max-width: 767px) {
-  .sm-stage { --sm-fs: clamp(2.6rem, 14vw, 4.6rem); }
-  .sm-lead { font-size: clamp(1.5rem, 6.6vw, 1.9rem); }
-  .sm-end-title { font-size: clamp(2rem, 10vw, 3rem); }
+  .sm-stage {
+    --sm-fs: clamp(2.6rem, 14vw, 4.6rem);
+  }
+  .sm-lead {
+    font-size: clamp(1.5rem, 6.6vw, 1.9rem);
+  }
+  .sm-end-title {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
 }

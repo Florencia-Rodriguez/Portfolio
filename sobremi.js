@@ -1,9 +1,5 @@
-
 const DURACION_SEGUNDOS = 180;
 
-/* ==========================================================================
-   LÓGICA (no hace falta tocar nada de acá para abajo)
-   ========================================================================== */
 (function () {
   "use strict";
 
@@ -11,8 +7,16 @@ const DURACION_SEGUNDOS = 180;
   const byId = (id) => document.getElementById(id);
   const clean = (v) => (v === null || v === undefined ? "" : String(v).trim());
   const esc = (v) =>
-    clean(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  const closest = (e, sel) => (e.target && typeof e.target.closest === "function" ? e.target.closest(sel) : null);
+    clean(v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  const closest = (e, sel) =>
+    e.target && typeof e.target.closest === "function"
+      ? e.target.closest(sel)
+      : null;
   const media = (q) => !!(window.matchMedia && window.matchMedia(q).matches);
   const reduceMotion = () => media("(prefers-reduced-motion: reduce)");
 
@@ -34,7 +38,13 @@ const DURACION_SEGUNDOS = 180;
       if (closest(e, "a")) setOpen(false);
     });
     document.addEventListener("click", (e) => {
-      if (isOpen() && e.target && !menu.contains(e.target) && !burger.contains(e.target)) setOpen(false);
+      if (
+        isOpen() &&
+        e.target &&
+        !menu.contains(e.target) &&
+        !burger.contains(e.target)
+      )
+        setOpen(false);
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && isOpen()) {
@@ -64,7 +74,14 @@ const DURACION_SEGUNDOS = 180;
         (w) =>
           '<span class="w">' +
           Array.from(w)
-            .map((c) => '<span class="char" aria-hidden="true" style="--i:' + i++ + '">' + esc(c) + "</span>")
+            .map(
+              (c) =>
+                '<span class="char" aria-hidden="true" style="--i:' +
+                i++ +
+                '">' +
+                esc(c) +
+                "</span>",
+            )
             .join("") +
           "</span>",
       )
@@ -79,7 +96,9 @@ const DURACION_SEGUNDOS = 180;
     if (!list) return;
 
     function build() {
-      Array.from(track.querySelectorAll("ul[data-clone]")).forEach((n) => n.remove());
+      Array.from(track.querySelectorAll("ul[data-clone]")).forEach((n) =>
+        n.remove(),
+      );
       const w = list.getBoundingClientRect().width;
       if (!w) return;
       const copies = Math.ceil(window.innerWidth / w) + 1;
@@ -121,15 +140,30 @@ const DURACION_SEGUNDOS = 180;
       scenes.forEach((s, k) => s.classList.toggle("is-active", k === i));
       if (sceneLabel && scenes[i]) {
         const name = scenes[i].querySelector(".sm-name");
-        sceneLabel.textContent = "Esc. " + pad(i + 1) + " / " + pad(scenes.length) + (name ? " · " + clean(name.textContent) : "");
+        sceneLabel.textContent =
+          "Esc. " +
+          pad(i + 1) +
+          " / " +
+          pad(scenes.length) +
+          (name ? " · " + clean(name.textContent) : "");
       }
     }
 
     function formatTc(p) {
-      const total = Math.round(Math.max(0, Math.min(1, p)) * DURACION_SEGUNDOS * frames);
+      const total = Math.round(
+        Math.max(0, Math.min(1, p)) * DURACION_SEGUNDOS * frames,
+      );
       const ff = total % frames;
       const s = Math.floor(total / frames);
-      return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor((s % 3600) / 60)) + ":" + pad(s % 60) + ":" + pad(ff);
+      return (
+        pad(Math.floor(s / 3600)) +
+        ":" +
+        pad(Math.floor((s % 3600) / 60)) +
+        ":" +
+        pad(s % 60) +
+        ":" +
+        pad(ff)
+      );
     }
 
     function update() {
@@ -216,7 +250,12 @@ const DURACION_SEGUNDOS = 180;
     if (btn) btn.addEventListener("click", () => setPaused(!paused));
 
     // Detalle: el GIF acompaña muy suavemente al cursor (solo con mouse y sin "menos movimiento")
-    if (figIn && stage && media("(hover: hover) and (pointer: fine)") && !reduceMotion()) {
+    if (
+      figIn &&
+      stage &&
+      media("(hover: hover) and (pointer: fine)") &&
+      !reduceMotion()
+    ) {
       let raf = 0;
       stage.addEventListener("pointermove", (e) => {
         if (raf) return;

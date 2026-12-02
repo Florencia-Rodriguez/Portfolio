@@ -1,8 +1,3 @@
-/* ==========================================================================
-   flores.css — Flores prensadas reutilizables (ver flores.js para el modo de uso)
-   ========================================================================== */
-
-/* Contenedor de flores: cubre su sección, queda DETRÁS del contenido y no recibe clics */
 .flora {
   --k: 1; /* escala general de las flores (en celular se reduce abajo) */
   position: absolute;
@@ -31,36 +26,39 @@
   overflow: visible;
 }
 @keyframes sway {
-  from { transform: rotate(-1.6deg) translate(0, 0); }
-  to { transform: rotate(1.6deg) translate(3px, -4px); }
+  from {
+    transform: rotate(-1.6deg) translate(0, 0);
+  }
+  to {
+    transform: rotate(1.6deg) translate(3px, -4px);
+  }
 }
-/* Variante "pantalla completa": úsala dentro de <main> para que las flores cubran todo el ancho
-   de la ventana y todo el alto de la página, desde la barra de navegación hacia abajo. */
+
 .flora-pantalla {
   inset: 0 auto 0 calc(50% - 50vw);
   width: 100vw;
   contain: layout paint; /* mejor rendimiento y nunca genera scroll horizontal */
 }
 
-/* Requisito de la página que usa flores: <main> crea su propio contexto de apilado, para que las
-   flores (z-index:-1) queden detrás del contenido pero encima del fondo de la página.
-   IMPORTANTE: no pongas "overflow" en html/body/main para esconder el ancho 100vw de las flores:
-   rompe los elementos "sticky" (como el GIF). Alcanza con el body{overflow-x:hidden} que ya tiene cada página. */
 main:has(> .flora) {
   position: relative;
   isolation: isolate;
 }
 
 @media (max-width: 767px) {
-  .flora { --k: 0.62; }
-  .flor.m-hide { display: none; }
+  .flora {
+    --k: 0.62;
+  }
+  .flor.m-hide {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .flor { animation: none; }
+  .flor {
+    animation: none;
+  }
 }
 
-/* Ayuda opcional: ponele esta clase a la <section> que va a llevar flores.
-   Recorta lo que se salga y crea el espacio donde las flores quedan detrás. */
 .con-flores {
   position: relative;
   isolation: isolate;

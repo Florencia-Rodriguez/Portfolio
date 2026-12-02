@@ -1,87 +1,101 @@
-/* ==========================================================================
-   fotografias.js — Sección "Fotografías"
-
-   ► TODO LO QUE EDITÁS ESTÁ ACÁ ARRIBA: colecciones (pilas), portadas, fotos y flores.
-   ► La lógica está más abajo y no hace falta tocarla.
-
-   CADA COLECCIÓN = UNA PILA DE POLAROIDS
-     id           → identificador corto, sin espacios (ej: "retratos")
-     nombre       → se escribe en el borde del Polaroid de portada
-     descripcion  → texto que aparece al abrir la colección
-     portada      → ► LA FOTO DE PORTADA DE LA PILA. Cambiá esta ruta y listo.
-                    Si la dejás vacía "", se usa la primera foto de la colección.
-                    No hace falta que la portada esté también en "fotos".
-     posicion     → (opcional) para mover la pila a mano: { x: 20, y: 40, rot: -4 }
-                    x/y en píxeles, rot en grados. Si lo omitís, se acomoda sola.
-     fotos        → lista de fotografías de la colección
-
-   CADA FOTOGRAFÍA
-     src     → ruta de la imagen (ej: "assets/fotografias/retrato-01.jpg")
-     alt     → descripción para lectores de pantalla (importante para accesibilidad; si queda vacío se usa el título)
-     titulo  → título (opcional: si lo dejás vacío "", no se muestra)
-     pie     → pie de foto (opcional)
-
-   ► PARA AGREGAR UNA CATEGORÍA: copiá un bloque { ... }, pegalo en la lista y cambialo.
-   ► PARA QUITARLA: borrá el bloque. PARA REORDENAR: movelo de lugar.
-   ► Las pilas se acomodan solas en pantalla, no hay que tocar el HTML.
-   ► IMÁGENES EN 3 TAMAÑOS (para que la página cargue rápido)
-     Cada foto existe en tres versiones con el MISMO nombre, en carpetas distintas:
-       assets/fotografias/mini/foto.webp   → miniaturas de las pilas (~640 px)
-       assets/fotografias/medio/foto.webp  → galería 3D y vista previa del visor (~1200 px)
-       assets/fotografias/foto.webp        → versión grande, solo se descarga al ampliar (~2000 px)
-     En "src" se escribe SIEMPRE la ruta de la versión grande; el código arma las otras solo.
-     Si una foto no tiene sus versiones mini/medio, se usa la grande (no se rompe nada).
-   ► TAMAÑO DE LAS PILAS: todas las portadas se muestran con la MISMA proporción, así ninguna
-     pila pesa más que otra (se cambia en PORTADA_PROPORCION, más abajo).
-     Si en una portada se corta algo importante, agregá en esa colección una línea opcional:
-        enfoque: "50% 20%",   // dónde se centra el recorte: "izquierda-derecha arriba-abajo"
-                              // 50% 50% = centro · 50% 0% = arriba · 50% 100% = abajo
-   Los textos son texto plano. Comillas dobles dentro de un texto: escribilas \"así\".
-   ========================================================================== */
-
-// ► BOTÓN "TODAS" (desactivado por ahora)
-//   Para ACTIVARLO: sacá las // del bloque de abajo. Para DESACTIVARLO: volvé a ponerlas.
-//   Crea una pila extra con todas las fotos (sin repetir) en orden aleatorio.
-//
-// const TODAS = {
-//   aleatorio: true,
-//   nombre: "Todas",
-//   descripcion: "Todas las fotografías del portfolio, reunidas en una sola secuencia.",
-// };
-
 const COLECCIONES = [
-
   {
     id: "retratos",
     nombre: "Retratos",
     descripcion: "",
     portada: "assets/fotografias/retratos/paisaje8.webp",
     fotos: [
-      { src: "assets/fotografias/retratos/paisaje8.webp", alt: "", titulo: "", pie: "" },
-      { src: "assets/fotografias/retratos/IMG_6354.webp", alt: "", titulo: "", pie: "" },
-      { src: "assets/fotografias/retratos/retrato6.webp", alt: "", titulo: "", pie: "" },
-      { src: "assets/fotografias/retratos/retrato1.webp", alt: "", titulo: "", pie: "" },
-      { src: "assets/fotografias/retratos/retrato2.webp", alt: "", titulo: "", pie: "" },
+      {
+        src: "assets/fotografias/retratos/paisaje8.webp",
+        alt: "",
+        titulo: "",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/retratos/IMG_6354.webp",
+        alt: "",
+        titulo: "",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/retratos/retrato6.webp",
+        alt: "",
+        titulo: "",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/retratos/retrato1.webp",
+        alt: "",
+        titulo: "",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/retratos/retrato2.webp",
+        alt: "",
+        titulo: "",
+        pie: "",
+      },
       // { src: "assets/fotografias/retratos/retrato3.webp", alt: "", titulo: "", pie: "" },
       // { src: "assets/fotografias/retratos/IMG_6354.webp", alt: "", titulo: "", pie: "" },
       // { src: "assets/fotografias/retratos/paisaje8.webp", alt: "", titulo: "", pie: "" },
     ],
   },
-    {
+  {
     id: "editorial",
     nombre: "Editorial y moda",
-    descripcion: "Series pensadas desde la luz, el vestuario y la locación al servicio de una idea.",
+    descripcion:
+      "Series pensadas desde la luz, el vestuario y la locación al servicio de una idea.",
     portada: "assets/fotografias/moda/merlina3.webp", // ◄ cambiá esta ruta para elegir la portada
     enfoque: "50% 20%", // la portada es vertical: este valor sube el recorte para que quede la cara y no los pies
     fotos: [
-      { src: "assets/fotografias/moda/merlina3.webp", alt: "", titulo: "Sesión fotográfica de moda - Merlina", pie: "" },
-      { src: "assets/fotografias/moda/merlina11.webp", alt: "", titulo: "Sesión fotográfica de moda - Merlina", pie: "" },
-      { src: "assets/fotografias/moda/merlina1.webp", alt: "", titulo: "Sesión fotográfica de moda - Merlina", pie: "" },
-      { src: "assets/fotografias/moda/merlina2.webp", alt: "", titulo: "Sesión fotográfica de moda - Merlina", pie: "" },
-      { src: "assets/fotografias/moda/merlina5.webp", alt: "", titulo: "Sesión fotográfica de moda - Merlina", pie: "" },
-      { src: "assets/fotografias/moda/merlina9.webp", alt: "", titulo: "Sesión fotográfica de moda - Merlina", pie: "" },
-      { src: "assets/fotografias/moda/merlina4.webp", alt: "", titulo: "Sesión fotográfica de moda - Merlina", pie: "" },
-      { src: "assets/fotografias/moda/merlina00.webp", alt: "", titulo: "Sesión fotográfica de moda - Merlina", pie: "" },
+      {
+        src: "assets/fotografias/moda/merlina3.webp",
+        alt: "",
+        titulo: "Sesión fotográfica de moda - Merlina",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/moda/merlina11.webp",
+        alt: "",
+        titulo: "Sesión fotográfica de moda - Merlina",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/moda/merlina1.webp",
+        alt: "",
+        titulo: "Sesión fotográfica de moda - Merlina",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/moda/merlina2.webp",
+        alt: "",
+        titulo: "Sesión fotográfica de moda - Merlina",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/moda/merlina5.webp",
+        alt: "",
+        titulo: "Sesión fotográfica de moda - Merlina",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/moda/merlina9.webp",
+        alt: "",
+        titulo: "Sesión fotográfica de moda - Merlina",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/moda/merlina4.webp",
+        alt: "",
+        titulo: "Sesión fotográfica de moda - Merlina",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/moda/merlina00.webp",
+        alt: "",
+        titulo: "Sesión fotográfica de moda - Merlina",
+        pie: "",
+      },
     ],
   },
   {
@@ -90,13 +104,48 @@ const COLECCIONES = [
     descripcion: "",
     portada: "assets/fotografias/naturaleza/paisaje4.webp",
     fotos: [
-      { src: "assets/fotografias/naturaleza/paisaje4.webp", alt: "", titulo: "Lake Tahoe - California", pie: "" },
-      { src: "assets/fotografias/naturaleza/paisaje3.webp", alt: "", titulo: "", pie: "" },
-      { src: "assets/fotografias/naturaleza/IMG_9473.webp", alt: "", titulo: "", pie: "" },
-      { src: "assets/fotografias/naturaleza/IMG_9449.webp", alt: "", titulo: "", pie: "" },
-      { src: "assets/fotografias/naturaleza/paisaje1.webp", alt: "", titulo: "", pie: "" },
-      { src: "assets/fotografias/naturaleza/IMG_9549.webp", alt: "", titulo: "", pie: "" },
-      { src: "assets/fotografias/naturaleza/IMG_9498.webp", alt: "", titulo: "", pie: "" },
+      {
+        src: "assets/fotografias/naturaleza/paisaje4.webp",
+        alt: "",
+        titulo: "Lake Tahoe - California",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/naturaleza/paisaje3.webp",
+        alt: "",
+        titulo: "",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/naturaleza/IMG_9473.webp",
+        alt: "",
+        titulo: "",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/naturaleza/IMG_9449.webp",
+        alt: "",
+        titulo: "",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/naturaleza/paisaje1.webp",
+        alt: "",
+        titulo: "",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/naturaleza/IMG_9549.webp",
+        alt: "",
+        titulo: "",
+        pie: "",
+      },
+      {
+        src: "assets/fotografias/naturaleza/IMG_9498.webp",
+        alt: "",
+        titulo: "",
+        pie: "",
+      },
     ],
   },
   // ► BACKSTAGE (desactivada: todavía no están las fotos).
@@ -140,7 +189,12 @@ const COLECCIONES = [
   const byId = (id) => document.getElementById(id);
   const clean = (v) => (v === null || v === undefined ? "" : String(v).trim());
   const esc = (v) =>
-    clean(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    clean(v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
   const shuffle = (arr) => {
     for (let i = arr.length - 1; i > 0; i--) {
@@ -151,7 +205,10 @@ const COLECCIONES = [
     }
     return arr;
   };
-  const closest = (e, sel) => (e.target && typeof e.target.closest === "function" ? e.target.closest(sel) : null);
+  const closest = (e, sel) =>
+    e.target && typeof e.target.closest === "function"
+      ? e.target.closest(sel)
+      : null;
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
   // Versiones de cada foto: "a/b/foto.webp" → "a/b/mini/foto.webp" (o /medio/)
   const variante = (src, tipo) => {
@@ -166,7 +223,11 @@ const COLECCIONES = [
     img.src = orig;
     return true;
   };
-  const reduceMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const reduceMotion = () =>
+    !!(
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
   // Números al azar repetibles (misma semilla = mismo resultado)
   function rng(seed) {
     let a = seed >>> 0;
@@ -196,7 +257,13 @@ const COLECCIONES = [
       if (closest(e, "a")) setOpen(false);
     });
     document.addEventListener("click", (e) => {
-      if (isOpen() && e.target && !menu.contains(e.target) && !burger.contains(e.target)) setOpen(false);
+      if (
+        isOpen() &&
+        e.target &&
+        !menu.contains(e.target) &&
+        !burger.contains(e.target)
+      )
+        setOpen(false);
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && isOpen()) {
@@ -227,7 +294,14 @@ const COLECCIONES = [
         (w) =>
           '<span class="w">' +
           Array.from(w)
-            .map((c) => '<span class="char" aria-hidden="true" style="--i:' + i++ + '">' + esc(c) + "</span>")
+            .map(
+              (c) =>
+                '<span class="char" aria-hidden="true" style="--i:' +
+                i++ +
+                '">' +
+                esc(c) +
+                "</span>",
+            )
             .join("") +
           "</span>",
       )
@@ -239,29 +313,44 @@ const COLECCIONES = [
   /* ---------- Datos: se normalizan para que un dato faltante nunca rompa nada ---------- */
   function normalizeData() {
     const used = {};
-    const cols = (Array.isArray(COLECCIONES) ? COLECCIONES : []).filter(isObj).map((c, ci) => {
-      let id = clean(c.id).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "coleccion-" + (ci + 1);
-      while (used[id]) id += "-" + (ci + 1);
-      used[id] = true;
-      const fotos = (Array.isArray(c.fotos) ? c.fotos : []).filter(isObj).map((f) => ({
-        src: clean(f.src),
-        alt: clean(f.alt),
-        titulo: clean(f.titulo),
-        pie: clean(f.pie),
-      }));
-      const p = isObj(c.posicion) ? c.posicion : null;
-      return {
-        id: id,
-        nombre: clean(c.nombre) || "Colección " + (ci + 1),
-        descripcion: clean(c.descripcion),
-        portada: clean(c.portada) || (fotos[0] ? fotos[0].src : ""),
-        posicion: p ? { x: Number(p.x) || 0, y: Number(p.y) || 0, rot: Number(p.rot) || 0 } : null,
-        fotos: fotos,
-      };
-    });
+    const cols = (Array.isArray(COLECCIONES) ? COLECCIONES : [])
+      .filter(isObj)
+      .map((c, ci) => {
+        let id =
+          clean(c.id)
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "") || "coleccion-" + (ci + 1);
+        while (used[id]) id += "-" + (ci + 1);
+        used[id] = true;
+        const fotos = (Array.isArray(c.fotos) ? c.fotos : [])
+          .filter(isObj)
+          .map((f) => ({
+            src: clean(f.src),
+            alt: clean(f.alt),
+            titulo: clean(f.titulo),
+            pie: clean(f.pie),
+          }));
+        const p = isObj(c.posicion) ? c.posicion : null;
+        return {
+          id: id,
+          nombre: clean(c.nombre) || "Colección " + (ci + 1),
+          descripcion: clean(c.descripcion),
+          portada: clean(c.portada) || (fotos[0] ? fotos[0].src : ""),
+          posicion: p
+            ? {
+                x: Number(p.x) || 0,
+                y: Number(p.y) || 0,
+                rot: Number(p.rot) || 0,
+              }
+            : null,
+          fotos: fotos,
+        };
+      });
 
     // Si el bloque TODAS está comentado (no existe), simplemente no se crea la pila
-    const t = typeof TODAS !== "undefined" && isObj(TODAS) ? TODAS : { mostrar: false };
+    const t =
+      typeof TODAS !== "undefined" && isObj(TODAS) ? TODAS : { mostrar: false };
     if (t.mostrar !== false && cols.length > 1) {
       const seen = {};
       const all = [];
@@ -273,7 +362,14 @@ const COLECCIONES = [
         }),
       );
       if (t.aleatorio !== false) shuffle(all);
-      cols.unshift({ id: "todas", nombre: clean(t.nombre) || "Todas", descripcion: clean(t.descripcion), portada: all[0] ? all[0].src : "", posicion: null, fotos: all });
+      cols.unshift({
+        id: "todas",
+        nombre: clean(t.nombre) || "Todas",
+        descripcion: clean(t.descripcion),
+        portada: all[0] ? all[0].src : "",
+        posicion: null,
+        fotos: all,
+      });
     }
     return cols;
   }
@@ -281,13 +377,42 @@ const COLECCIONES = [
   /* ---------- Archivo + galería 3D + visor ---------- */
   function initGallery() {
     const REQUIRED = [
-      "piles", "gx", "gxBody", "gxTitle", "gxKicker", "gxClose", "colDesc",
-      "cf", "stage", "track", "cfEmpty", "prev", "next", "cfInfo", "cfTitle", "cfCaption", "cfCount", "cfProgress",
-      "lb", "lbStage", "lbImg", "lbMissing", "lbPrev", "lbNext", "lbClose", "lbCount", "lbFoot", "lbTitle", "lbCaption",
+      "piles",
+      "gx",
+      "gxBody",
+      "gxTitle",
+      "gxKicker",
+      "gxClose",
+      "colDesc",
+      "cf",
+      "stage",
+      "track",
+      "cfEmpty",
+      "prev",
+      "next",
+      "cfInfo",
+      "cfTitle",
+      "cfCaption",
+      "cfCount",
+      "cfProgress",
+      "lb",
+      "lbStage",
+      "lbImg",
+      "lbMissing",
+      "lbPrev",
+      "lbNext",
+      "lbClose",
+      "lbCount",
+      "lbFoot",
+      "lbTitle",
+      "lbCaption",
     ];
     const missing = REQUIRED.filter((id) => !byId(id));
     if (missing.length) {
-      console.error("fotografias.js: faltan estos elementos en fotografias.html → " + missing.join(", "));
+      console.error(
+        "fotografias.js: faltan estos elementos en fotografias.html → " +
+          missing.join(", "),
+      );
       return;
     }
     const el = {};
@@ -310,7 +435,8 @@ const COLECCIONES = [
     const polaroidRatio = (r) => 1 / (0.9 / r + 0.21);
 
     if (!collections.length) {
-      el.piles.innerHTML = '<p class="lead">Próximamente: estoy preparando esta sección.</p>';
+      el.piles.innerHTML =
+        '<p class="lead">Próximamente: estoy preparando esta sección.</p>';
       return;
     }
 
@@ -319,21 +445,67 @@ const COLECCIONES = [
       const r = rng(31);
       el.piles.innerHTML = collections
         .map((c, i) => {
-          const o = c.posicion || { x: Math.round((r() - 0.5) * 40), y: Math.round(r() * 14), rot: Math.round((r() - 0.5) * 8 * 10) / 10 };
-          const backs = c.fotos.filter((f) => f.src && f.src !== c.portada).slice(0, 2);
+          const o = c.posicion || {
+            x: Math.round((r() - 0.5) * 40),
+            y: Math.round(r() * 14),
+            rot: Math.round((r() - 0.5) * 8 * 10) / 10,
+          };
+          const backs = c.fotos
+            .filter((f) => f.src && f.src !== c.portada)
+            .slice(0, 2);
           const n = c.fotos.length;
-          const label = c.nombre + ", " + n + (n === 1 ? " fotografía" : " fotografías");
+          const label =
+            c.nombre + ", " + n + (n === 1 ? " fotografía" : " fotografías");
           const backHTML = backs
-            .map((f, k) => '<span class="pcard back b' + (k + 1) + '" aria-hidden="true"><span class="pwin"><img src="' + esc(variante(f.src, "mini")) + '" data-orig="' + esc(f.src) + '" alt="" loading="lazy" decoding="async" draggable="false"></span></span>')
+            .map(
+              (f, k) =>
+                '<span class="pcard back b' +
+                (k + 1) +
+                '" aria-hidden="true"><span class="pwin"><img src="' +
+                esc(variante(f.src, "mini")) +
+                '" data-orig="' +
+                esc(f.src) +
+                '" alt="" loading="lazy" decoding="async" draggable="false"></span></span>',
+            )
             .reverse()
             .join("");
           return (
-            '<div class="pile-cell" role="listitem" style="--i:' + i + ";--dx:" + o.x + "px;--dy:" + o.y + "px;--rot:" + o.rot + 'deg">' +
-            '<button type="button" class="pile" style="--r:' + PORTADA_PROPORCION + '" data-id="' + esc(c.id) + '" aria-haspopup="dialog" aria-label="Abrir la colección ' + esc(label) + '">' +
+            '<div class="pile-cell" role="listitem" style="--i:' +
+            i +
+            ";--dx:" +
+            o.x +
+            "px;--dy:" +
+            o.y +
+            "px;--rot:" +
+            o.rot +
+            'deg">' +
+            '<button type="button" class="pile" style="--r:' +
+            PORTADA_PROPORCION +
+            '" data-id="' +
+            esc(c.id) +
+            '" aria-haspopup="dialog" aria-label="Abrir la colección ' +
+            esc(label) +
+            '">' +
             backHTML +
             '<span class="pcard top"><span class="pwin">' +
-            (c.portada ? '<img src="' + esc(variante(c.portada, "mini")) + '" data-orig="' + esc(c.portada) + '" alt="" decoding="async" draggable="false"' + (c.enfoque ? ' style="object-position:' + esc(c.enfoque) + '"' : "") + (i === 0 ? ' fetchpriority="high"' : "") + (i < 4 ? "" : ' loading="lazy"') + ">" : "") +
-            '</span><span class="plabel"><b>' + esc(c.nombre) + "</b><small>" + pad(n) + "</small></span></span>" +
+            (c.portada
+              ? '<img src="' +
+                esc(variante(c.portada, "mini")) +
+                '" data-orig="' +
+                esc(c.portada) +
+                '" alt="" decoding="async" draggable="false"' +
+                (c.enfoque
+                  ? ' style="object-position:' + esc(c.enfoque) + '"'
+                  : "") +
+                (i === 0 ? ' fetchpriority="high"' : "") +
+                (i < 4 ? "" : ' loading="lazy"') +
+                ">"
+              : "") +
+            '</span><span class="plabel"><b>' +
+            esc(c.nombre) +
+            "</b><small>" +
+            pad(n) +
+            "</small></span></span>" +
             "</button></div>"
           );
         })
@@ -358,8 +530,14 @@ const COLECCIONES = [
         btn.addEventListener("pointermove", (e) => {
           if (e.pointerType !== "mouse" || reduceMotion()) return;
           const b = btn.getBoundingClientRect();
-          btn.style.setProperty("--ty", ((e.clientX - b.left) / b.width - 0.5) * 10 + "deg");
-          btn.style.setProperty("--tx", (-((e.clientY - b.top) / b.height - 0.5) * 8) + "deg");
+          btn.style.setProperty(
+            "--ty",
+            ((e.clientX - b.left) / b.width - 0.5) * 10 + "deg",
+          );
+          btn.style.setProperty(
+            "--tx",
+            -((e.clientY - b.top) / b.height - 0.5) * 8 + "deg",
+          );
         });
         btn.addEventListener("pointerleave", () => {
           btn.style.removeProperty("--tx");
@@ -372,9 +550,24 @@ const COLECCIONES = [
     function slideHTML(f, i) {
       const alt = f.alt || f.titulo || "Fotografía " + (i + 1);
       return (
-        '<button type="button" class="cf-slide" data-i="' + i + '" tabindex="-1">' +
-        '<span class="cf-frame" data-label="Foto ' + pad(i + 1) + "\nimagen no disponible\">" +
-        (f.src ? '<img src="' + esc(variante(f.src, "medio")) + '" data-orig="' + esc(f.src) + '" alt="' + esc(alt) + '" decoding="async" draggable="false"' + (i === 0 ? ' fetchpriority="high"' : "") + (i < 3 ? "" : ' loading="lazy"') + ">" : "") +
+        '<button type="button" class="cf-slide" data-i="' +
+        i +
+        '" tabindex="-1">' +
+        '<span class="cf-frame" data-label="Foto ' +
+        pad(i + 1) +
+        '\nimagen no disponible">' +
+        (f.src
+          ? '<img src="' +
+            esc(variante(f.src, "medio")) +
+            '" data-orig="' +
+            esc(f.src) +
+            '" alt="' +
+            esc(alt) +
+            '" decoding="async" draggable="false"' +
+            (i === 0 ? ' fetchpriority="high"' : "") +
+            (i < 3 ? "" : ' loading="lazy"') +
+            ">"
+          : "") +
         "</span></button>"
       );
     }
@@ -414,7 +607,10 @@ const COLECCIONES = [
     const frameW = (i) => {
       const s = slides[i];
       if (!s) return 0;
-      return Math.min(s.offsetWidth, s.offsetHeight * (Number(s.dataset.r) || 0.8));
+      return Math.min(
+        s.offsetWidth,
+        s.offsetHeight * (Number(s.dataset.r) || 0.8),
+      );
     };
 
     // Posiciona cada foto en el espacio 3D según su distancia a la foto central
@@ -432,7 +628,9 @@ const COLECCIONES = [
         const o = i - index;
         const a = Math.abs(o);
         const d = Math.sign(o);
-        let x = 0, z = 0, ry = 0;
+        let x = 0,
+          z = 0,
+          ry = 0;
         if (a > 0) {
           const x1 = wc / 2 + gap + (frameW(index + d) * cos) / 2;
           z = -(160 + (a - 1) * 80);
@@ -440,15 +638,34 @@ const COLECCIONES = [
           ry = -d * angle;
         }
         const visible = a <= MAX_SIDE;
-        s.style.transform = "translate3d(" + x.toFixed(1) + "px,0," + z + "px) rotateY(" + ry + "deg)";
+        s.style.transform =
+          "translate3d(" +
+          x.toFixed(1) +
+          "px,0," +
+          z +
+          "px) rotateY(" +
+          ry +
+          "deg)";
         s.style.zIndex = String(100 - a);
-        s.style.opacity = visible ? String(Math.max(0.3, 1 - Math.max(0, a - 1) * 0.22)) : "0";
+        s.style.opacity = visible
+          ? String(Math.max(0.3, 1 - Math.max(0, a - 1) * 0.22))
+          : "0";
         s.style.visibility = visible ? "visible" : "hidden";
         s.classList.toggle("is-current", a === 0);
         s.tabIndex = a === 0 ? 0 : -1;
         const f = photos[i];
         const name = f.titulo || f.alt || "fotografía " + (i + 1);
-        s.setAttribute("aria-label", a === 0 ? "Ampliar la fotografía " + (i + 1) + " de " + photos.length + ": " + name : "Ir a la fotografía " + (i + 1) + ": " + name);
+        s.setAttribute(
+          "aria-label",
+          a === 0
+            ? "Ampliar la fotografía " +
+                (i + 1) +
+                " de " +
+                photos.length +
+                ": " +
+                name
+            : "Ir a la fotografía " + (i + 1) + ": " + name,
+        );
       });
     }
 
@@ -485,7 +702,9 @@ const COLECCIONES = [
       if (focus) slides[index].focus({ preventScroll: true });
     }
 
-    window.addEventListener("resize", () => window.requestAnimationFrame(layout));
+    window.addEventListener("resize", () =>
+      window.requestAnimationFrame(layout),
+    );
     el.prev.addEventListener("click", () => goTo(index - 1));
     el.next.addEventListener("click", () => goTo(index + 1));
 
@@ -528,7 +747,14 @@ const COLECCIONES = [
     });
 
     /* ----- Galería de colección (se abre sobre el archivo) ----- */
-    const gx = { open: false, closing: false, pushed: false, pile: null, scrollY: 0, timer: 0 };
+    const gx = {
+      open: false,
+      closing: false,
+      pushed: false,
+      pile: null,
+      scrollY: 0,
+      timer: 0,
+    };
     const lb = { index: 0, pushed: false, swiped: false, token: 0 };
     const isLbOpen = () => !el.lb.hidden;
 
@@ -553,7 +779,11 @@ const COLECCIONES = [
         else node.removeAttribute("inert");
       });
     }
-    const pageNodes = () => [document.querySelector("header.nav"), document.querySelector("main"), document.querySelector("footer")];
+    const pageNodes = () => [
+      document.querySelector("header.nav"),
+      document.querySelector("main"),
+      document.querySelector("footer"),
+    ];
 
     function openCollection(id, pile) {
       if (gx.open || gx.closing) return;
@@ -572,14 +802,24 @@ const COLECCIONES = [
       setInert(pageNodes(), true);
 
       el.gxTitle.textContent = col.nombre;
-      el.gxKicker.textContent = "Colección ✦ " + pad(collections.indexOf(col) + 1) + " / " + pad(collections.length);
+      el.gxKicker.textContent =
+        "Colección ✦ " +
+        pad(collections.indexOf(col) + 1) +
+        " / " +
+        pad(collections.length);
       el.colDesc.textContent = col.descripcion;
       el.colDesc.hidden = !col.descripcion;
 
       // La galería "sale" desde la pila elegida
       const b = pile.getBoundingClientRect();
-      el.gxBody.style.setProperty("--fx", (b.left + b.width / 2 - window.innerWidth / 2) * 0.6 + "px");
-      el.gxBody.style.setProperty("--fy", (b.top + b.height / 2 - window.innerHeight / 2) * 0.6 + "px");
+      el.gxBody.style.setProperty(
+        "--fx",
+        (b.left + b.width / 2 - window.innerWidth / 2) * 0.6 + "px",
+      );
+      el.gxBody.style.setProperty(
+        "--fy",
+        (b.top + b.height / 2 - window.innerHeight / 2) * 0.6 + "px",
+      );
 
       el.gx.hidden = false;
       el.gx.scrollTop = 0;
@@ -590,7 +830,10 @@ const COLECCIONES = [
       updateInfo();
       pile.classList.add("is-lifted");
       if (reduceMotion()) el.gx.classList.add("is-open");
-      else window.requestAnimationFrame(() => window.requestAnimationFrame(() => el.gx.classList.add("is-open")));
+      else
+        window.requestAnimationFrame(() =>
+          window.requestAnimationFrame(() => el.gx.classList.add("is-open")),
+        );
       el.gxClose.focus({ preventScroll: true });
     }
 
@@ -616,7 +859,8 @@ const COLECCIONES = [
     }
     // Cerrar con botón / Esc / fondo: si agregamos una entrada al historial, la sacamos con "atrás"
     function requestCloseCollection() {
-      if (gx.pushed && history.state && history.state.gx && !history.state.lb) history.back();
+      if (gx.pushed && history.state && history.state.gx && !history.state.lb)
+        history.back();
       else closeCollection();
     }
 
@@ -628,7 +872,12 @@ const COLECCIONES = [
     // Clic en el fondo (fuera de las fotos y los botones) cierra
     el.gx.addEventListener("click", (e) => {
       if (suppressClick) return;
-      if (e.target === el.gx || e.target === el.gxBody || e.target.classList.contains("gx-head")) requestCloseCollection();
+      if (
+        e.target === el.gx ||
+        e.target === el.gxBody ||
+        e.target.classList.contains("gx-head")
+      )
+        requestCloseCollection();
     });
 
     /* ----- Visor (foto completa) ----- */
@@ -636,8 +885,14 @@ const COLECCIONES = [
       lb.index = clamp(i, 0, photos.length - 1);
       const f = photos[lb.index];
       el.lbCount.textContent = pad(lb.index + 1) + " / " + pad(photos.length);
-      el.lbPrev.setAttribute("aria-disabled", lb.index === 0 ? "true" : "false");
-      el.lbNext.setAttribute("aria-disabled", lb.index === photos.length - 1 ? "true" : "false");
+      el.lbPrev.setAttribute(
+        "aria-disabled",
+        lb.index === 0 ? "true" : "false",
+      );
+      el.lbNext.setAttribute(
+        "aria-disabled",
+        lb.index === photos.length - 1 ? "true" : "false",
+      );
       el.lbTitle.textContent = f.titulo;
       el.lbTitle.hidden = !f.titulo;
       el.lbCaption.textContent = f.pie;
@@ -665,7 +920,8 @@ const COLECCIONES = [
         el.lbImg.src = variante(f.src, "medio");
         const big = new Image();
         big.onload = () => {
-          if (token !== lb.token || el.lbImg.getAttribute("src") === f.src) return;
+          if (token !== lb.token || el.lbImg.getAttribute("src") === f.src)
+            return;
           el.lbImg.onerror = fail;
           el.lbImg.src = f.src;
         };
@@ -719,12 +975,21 @@ const COLECCIONES = [
     el.lbClose.addEventListener("click", requestCloseLightbox);
     el.lb.addEventListener("click", (e) => {
       if (lb.swiped) return;
-      if (e.target === el.lb || (e.target.hasAttribute && e.target.hasAttribute("data-backdrop"))) requestCloseLightbox();
+      if (
+        e.target === el.lb ||
+        (e.target.hasAttribute && e.target.hasAttribute("data-backdrop"))
+      )
+        requestCloseLightbox();
     });
 
     // Teclado: un solo manejador, con prioridad para la capa que esté arriba
     function trapTab(e, root) {
-      const f = Array.from(root.querySelectorAll("button")).filter((b) => b.getAttribute("aria-disabled") !== "true" && b.tabIndex >= 0 && !b.hidden);
+      const f = Array.from(root.querySelectorAll("button")).filter(
+        (b) =>
+          b.getAttribute("aria-disabled") !== "true" &&
+          b.tabIndex >= 0 &&
+          !b.hidden,
+      );
       if (!f.length) return;
       const first = f[0];
       const last = f[f.length - 1];
