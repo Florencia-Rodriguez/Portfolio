@@ -31,6 +31,11 @@
        assets/fotografias/foto.webp        → versión grande, solo se descarga al ampliar (~2000 px)
      En "src" se escribe SIEMPRE la ruta de la versión grande; el código arma las otras solo.
      Si una foto no tiene sus versiones mini/medio, se usa la grande (no se rompe nada).
+   ► TAMAÑO DE LAS PILAS: todas las portadas se muestran con la MISMA proporción, así ninguna
+     pila pesa más que otra (se cambia en PORTADA_PROPORCION, más abajo).
+     Si en una portada se corta algo importante, agregá en esa colección una línea opcional:
+        enfoque: "50% 20%",   // dónde se centra el recorte: "izquierda-derecha arriba-abajo"
+                              // 50% 50% = centro · 50% 0% = arriba · 50% 100% = abajo
    Los textos son texto plano. Comillas dobles dentro de un texto: escribilas \"así\".
    ========================================================================== */
 
@@ -67,6 +72,7 @@ const COLECCIONES = [
     nombre: "Editorial y moda",
     descripcion: "Series pensadas desde la luz, el vestuario y la locación al servicio de una idea.",
     portada: "assets/fotografias/moda/merlina3.webp", // ◄ cambiá esta ruta para elegir la portada
+    enfoque: "50% 20%", // la portada es vertical: este valor sube el recorte para que quede la cara y no los pies
     fotos: [
       { src: "assets/fotografias/moda/merlina3.webp", alt: "", titulo: "Sesión fotográfica de moda - Merlina", pie: "" },
       { src: "assets/fotografias/moda/merlina11.webp", alt: "", titulo: "Sesión fotográfica de moda - Merlina", pie: "" },
@@ -295,6 +301,9 @@ const COLECCIONES = [
     let index = 0;
     let suppressClick = false;
 
+    // Proporción (ancho / alto) de la foto de TODAS las portadas de las pilas.
+    // 1 = cuadrada · 0.8 = vertical (4:5) · 1.25 = horizontal (5:4). Con valor fijo las pilas quedan parejas.
+    const PORTADA_PROPORCION = 1;
     const MAX_SIDE = 4; // cuántas fotos a cada lado se ven en perspectiva
     const P = 1500; // debe coincidir con "perspective" del CSS
     // Proporción total del Polaroid según la foto (borde 5% a los lados y 16% abajo; debe coincidir con el CSS)
@@ -310,7 +319,7 @@ const COLECCIONES = [
       const r = rng(31);
       el.piles.innerHTML = collections
         .map((c, i) => {
-          const o = c.posicion || { x: Math.round((r() - 0.5) * 40), y: Math.round(r() * 56 + (i % 2) * 24), rot: Math.round((r() - 0.5) * 8 * 10) / 10 };
+          const o = c.posicion || { x: Math.round((r() - 0.5) * 40), y: Math.round(r() * 14), rot: Math.round((r() - 0.5) * 8 * 10) / 10 };
           const backs = c.fotos.filter((f) => f.src && f.src !== c.portada).slice(0, 2);
           const n = c.fotos.length;
           const label = c.nombre + ", " + n + (n === 1 ? " fotografía" : " fotografías");
@@ -320,10 +329,10 @@ const COLECCIONES = [
             .join("");
           return (
             '<div class="pile-cell" role="listitem" style="--i:' + i + ";--dx:" + o.x + "px;--dy:" + o.y + "px;--rot:" + o.rot + 'deg">' +
-            '<button type="button" class="pile" data-id="' + esc(c.id) + '" aria-haspopup="dialog" aria-label="Abrir la colección ' + esc(label) + '">' +
+            '<button type="button" class="pile" style="--r:' + PORTADA_PROPORCION + '" data-id="' + esc(c.id) + '" aria-haspopup="dialog" aria-label="Abrir la colección ' + esc(label) + '">' +
             backHTML +
             '<span class="pcard top"><span class="pwin">' +
-            (c.portada ? '<img src="' + esc(variante(c.portada, "mini")) + '" data-orig="' + esc(c.portada) + '" alt="" decoding="async" draggable="false"' + (i === 0 ? ' fetchpriority="high"' : "") + (i < 4 ? "" : ' loading="lazy"') + ">" : "") +
+            (c.portada ? '<img src="' + esc(variante(c.portada, "mini")) + '" data-orig="' + esc(c.portada) + '" alt="" decoding="async" draggable="false"' + (c.enfoque ? ' style="object-position:' + esc(c.enfoque) + '"' : "") + (i === 0 ? ' fetchpriority="high"' : "") + (i < 4 ? "" : ' loading="lazy"') + ">" : "") +
             '</span><span class="plabel"><b>' + esc(c.nombre) + "</b><small>" + pad(n) + "</small></span></span>" +
             "</button></div>"
           );
@@ -338,8 +347,7 @@ const COLECCIONES = [
             if (reintentar(img)) return;
             return btn.classList.add("is-missing");
           }
-          // La portada respeta su proporción (solo se recortan formatos muy extremos)
-          btn.style.setProperty("--r", String(clamp(img.naturalWidth / img.naturalHeight, 0.66, 1.5)));
+          // La proporción de la portada es fija (PORTADA_PROPORCION): todas las pilas quedan del mismo tamaño
         };
         img.addEventListener("load", ok);
         img.addEventListener("error", () => {
