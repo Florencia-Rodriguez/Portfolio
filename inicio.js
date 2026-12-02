@@ -1,22 +1,47 @@
 (function () {
   /* ==========================================================================
-     CELULARES: acá NO hay que scrollear para llegar al menú.
-     La portada corre sola (≈3 s), termina en el menú, y tocando la pantalla
-     se salta directo al final. En compu/tablet queda el efecto con scroll.
+     CELULARES: la portada arranca directo en la pantalla del menú
+     (video borroso de fondo + "Conoceme un poco más"). Sin intro ni scroll,
+     y sin necesitar las librerías de animación.
+     En compu/tablet queda el efecto con scroll de siempre.
      Para cambiar qué cuenta como "celular", editá la consulta de abajo.
      ========================================================================== */
   const MOBILE = !!(
     window.matchMedia &&
     window.matchMedia("(max-width: 767px), (pointer: coarse) and (max-height: 520px)").matches
   );
-  const REDUCE_MOTION = !!(
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-  if (MOBILE) document.documentElement.classList.add("hero-mobile");
+
+  if (MOBILE) {
+    document.documentElement.classList.add("hero-mobile");
+
+    const initMobile = function () {
+      const hero = document.querySelector("[data-nona-hero]");
+      if (!hero || hero.dataset.ready === "true") return;
+      hero.dataset.ready = "true";
+
+      const dateElement = hero.querySelector(".nona-hero-date");
+      if (dateElement) dateElement.textContent = " :) ";
+
+      const video = hero.querySelector(".nona-hero-video");
+      if (video) {
+        video.muted = true;
+        video.playsInline = true;
+        video.play().catch(function () {});
+      }
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initMobile);
+    } else {
+      initMobile();
+    }
+    return;
+  }
 
   if (
+    typeof Lenis === "undefined" ||
     typeof gsap === "undefined" ||
-    (!MOBILE && (typeof Lenis === "undefined" || typeof ScrollTrigger === "undefined"))
+    typeof ScrollTrigger === "undefined"
   ) {
     document.documentElement.classList.add("no-anim");
     console.warn(
@@ -25,31 +50,29 @@
     return;
   }
 
-  /* Lenis smooth scroll (solo compu/tablet: en celular no hay scroll) */
-  if (!MOBILE) {
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: function (t) {
-        return Math.min(1, 1.001 - Math.pow(2, -10 * t));
-      },
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.2,
-    });
+  /* Lenis smooth scroll */
+  const lenis = new Lenis({
+    duration: 1.15,
+    easing: function (t) {
+      return Math.min(1, 1.001 - Math.pow(2, -10 * t));
+    },
+    orientation: "vertical",
+    gestureOrientation: "vertical",
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    touchMultiplier: 1.2,
+  });
 
-    lenis.on("scroll", ScrollTrigger.update);
+  lenis.on("scroll", ScrollTrigger.update);
 
-    gsap.ticker.add(function (time) {
-      lenis.raf(time * 1000);
-    });
+  gsap.ticker.add(function (time) {
+    lenis.raf(time * 1000);
+  });
 
-    gsap.ticker.lagSmoothing(0);
-  }
+  gsap.ticker.lagSmoothing(0);
 
   function initNonaLandingHero() {
-    if (typeof gsap === "undefined" || (!MOBILE && typeof ScrollTrigger === "undefined")) {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
       console.warn("[NONATIZED HERO] GSAP or ScrollTrigger is missing.");
       return;
     }
@@ -59,7 +82,7 @@
 
     hero.dataset.ready = "true";
 
-    if (!MOBILE) gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger);
 
     if (typeof CustomEase !== "undefined") {
       gsap.registerPlugin(CustomEase);
@@ -139,74 +162,6 @@
     const overlayChars = splitOverlay
       ? hero.querySelectorAll(".nona-hero-overlay-title .char")
       : [];
-
-    /* ---------- CELULAR: intro automática, sin scroll ---------- */
-    function runMobile() {
-      const overlayKicker = hero.querySelector(".nona-hero-overlay-kicker");
-      const overlayText = hero.querySelector(".nona-hero-overlay-text");
-      const menuLinks = Array.from(hero.querySelectorAll(".nona-hero-menu a"));
-      const reveal = [overlayKicker, overlayText].concat(menuLinks).filter(Boolean);
-      const hint = hero.querySelector(".nona-hero-prelude .nona-hero-kicker:last-child");
-      if (hint) hint.textContent = "Tocá para entrar";
-
-      gsap.set(videoFrame, { width: 220, height: 220 });
-      gsap.set(overlay, { opacity: 0, clipPath: "inset(100% 0 0 0)" });
-      gsap.set(overlayInner, { filter: "blur(14px)", scale: 1.06 });
-      gsap.set(reveal, { opacity: 0, y: 14 });
-      gsap.set([introOverline, introText], { y: 18, opacity: 0, filter: "blur(8px)" });
-      if (introChars.length) gsap.set(introChars, { yPercent: 120, opacity: 0, rotateX: -40, filter: "blur(8px)" });
-      if (overlayChars.length) gsap.set(overlayChars, { yPercent: 120, opacity: 0, rotateX: -22, filter: "blur(8px)" });
-
-      const tl = gsap.timeline({
-        defaults: { ease: "expo.out" },
-        onComplete: function () {
-          hero.classList.add("is-open");
-        },
-      });
-
-      if (introChars.length) {
-        tl.to(introChars, { yPercent: 0, opacity: 1, rotateX: 0, filter: "blur(0px)", stagger: 0.018, duration: 0.9 }, 0);
-      }
-      tl.to([introOverline, introText], { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.8, stagger: 0.08 }, 0.05)
-
-        /* pausa de lectura y salida del texto de portada */
-        .to([introCopy, sideLeft, sideRight, prelude], { opacity: 0, filter: "blur(6px)", duration: 0.45, ease: "power2.inOut" }, 1.4)
-
-        /* el video se abre a pantalla completa */
-        .to(videoFrame, { width: "100vw", height: "100svh", duration: 0.95, ease: "expo.inOut" }, 1.45)
-        .to(video, { scale: 1.12, duration: 1.3, ease: "power2.out" }, 1.45)
-        .to(darkOverlay, { backgroundColor: "rgba(0,0,0,0.6)", duration: 0.7, ease: "power3.inOut" }, 1.85)
-
-        /* aparecen el nombre y el menú */
-        .to(overlay, { opacity: 1, clipPath: "inset(0% 0 0 0)", duration: 0.7 }, 1.95)
-        .to(overlayInner, { filter: "blur(0px)", scale: 1, duration: 0.8 }, 2.0);
-      if (overlayChars.length) {
-        tl.to(overlayChars, { yPercent: 0, opacity: 1, rotateX: 0, filter: "blur(0px)", stagger: { each: 0.012, from: "center" }, duration: 0.8 }, 2.05);
-      }
-      tl.to(reveal, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: "power3.out" }, 2.3);
-
-      // Tocar la pantalla salta directo al menú
-      hero.addEventListener(
-        "pointerdown",
-        function () {
-          if (tl.progress() < 1) tl.progress(1);
-        },
-        { once: true },
-      );
-
-      // Sin animación si el celular lo pide, o si ya vio la intro en esta visita (al volver a "Inicio")
-      let visto = false;
-      try {
-        visto = sessionStorage.getItem("heroVisto") === "1";
-        sessionStorage.setItem("heroVisto", "1");
-      } catch (err) {}
-      if (REDUCE_MOTION || visto) tl.progress(1);
-    }
-
-    if (MOBILE) {
-      runMobile();
-      return;
-    }
 
     /* Initial states */
     gsap.set(videoFrame, {

@@ -664,7 +664,10 @@ html.lenis body {
   text-align: center !important;
 }
 
-/* version simple para celu */
+/* ==========================================================================
+   Versión simple de la portada: se activa sola (clase .no-anim, la agrega inicio.js)
+   si las librerías de animación no cargan. Deja visible el menú para poder navegar.
+   ========================================================================== */
 .no-anim .nona-hero-scroll {
   height: auto;
 }
@@ -702,8 +705,9 @@ html.lenis body {
 }
 
 /* ==========================================================================
-   CELULAR (clase .hero-mobile, la agrega inicio.js): sin scroll.
-   La portada ocupa exactamente una pantalla, corre sola y termina en el menú.
+   CELULAR (clase .hero-mobile, la agrega inicio.js): arranca directo en el
+   menú. El video ocupa toda la pantalla, borroso y oscurecido, con el texto
+   "Conoceme un poco más" y el menú encima. No hay scroll.
    ========================================================================== */
 .hero-mobile:not(.no-anim),
 .hero-mobile:not(.no-anim) body {
@@ -717,6 +721,47 @@ html.lenis body {
 .hero-mobile:not(.no-anim) .nona-hero-sticky {
   position: relative;
   height: 100svh;
+}
+/* Se quita todo lo de la intro */
+.hero-mobile:not(.no-anim) .nona-hero-prelude,
+.hero-mobile:not(.no-anim) .nona-hero-sidecopy,
+.hero-mobile:not(.no-anim) .nona-hero-center-copy,
+.hero-mobile:not(.no-anim) .nona-hero-progress,
+.hero-mobile:not(.no-anim) .nona-hero-bottom-note {
+  display: none;
+}
+/* Video a pantalla completa + capa oscura; el desenfoque lo da .nona-hero-overlay (backdrop-filter) */
+.hero-mobile:not(.no-anim) .nona-hero-video-frame {
+  width: 100vw;
+  height: 100svh;
+  border: 0;
+  box-shadow: none;
+}
+.hero-mobile:not(.no-anim) .nona-hero-dark-overlay {
+  background: rgba(0, 0, 0, 0.6);
+}
+.hero-mobile:not(.no-anim) .nona-hero-overlay {
+  opacity: 1;
+  clip-path: none;
+}
+/* Entrada suave del texto y el menú (el video ya está de fondo desde el primer momento) */
+@keyframes heroMobileIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-mobile:not(.no-anim) .nona-hero-overlay-inner {
+  animation: heroMobileIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-mobile:not(.no-anim) .nona-hero-overlay-inner {
+    animation: none;
+  }
 }
 
 /* Menú en vertical, con botones grandes para el dedo */
