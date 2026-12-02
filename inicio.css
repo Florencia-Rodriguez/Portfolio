@@ -705,46 +705,114 @@ html.lenis body {
 }
 
 /* ==========================================================================
-   CELULAR (clase .hero-mobile, la agrega inicio.js): arranca directo en el
-   menú. El video ocupa toda la pantalla, borroso y oscurecido, con el texto
-   "Conoceme un poco más" y el menú encima. No hay scroll.
+   CELULAR: arranca directo en el menú. Es una media query a propósito (no depende
+   del JavaScript), así desde el primer instante NO se ve la intro (video chico,
+   "Diseñadora de Imagen y Sonido", etc.): solo el video borroso a pantalla completa
+   con "Conoceme un poco más" y los botones. No hay scroll.
+   IMPORTANTE: la consulta de abajo debe ser la misma que MOBILE_QUERY en inicio.js
    ========================================================================== */
-.hero-mobile:not(.no-anim),
-.hero-mobile:not(.no-anim) body {
-  height: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;
+@media (max-width: 767px), (pointer: coarse) and (max-height: 520px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .nona-hero-scroll {
+    height: auto;
+  }
+  .nona-hero-sticky {
+    position: relative;
+    height: 100svh;
+  }
+
+  /* Se quita todo lo de la intro */
+  .nona-hero-prelude,
+  .nona-hero-sidecopy,
+  .nona-hero-center-copy,
+  .nona-hero-progress,
+  .nona-hero-bottom-note {
+    display: none;
+  }
+
+  /* Video a pantalla completa + capa oscura; el desenfoque lo da .nona-hero-overlay (backdrop-filter) */
+  .nona-hero-scroll .nona-hero-video-frame {
+    width: 100vw;
+    height: 100svh;
+    border: 0;
+    box-shadow: none;
+  }
+  .nona-hero-dark-overlay {
+    background: rgba(0, 0, 0, 0.6);
+  }
+  .nona-hero-scroll .nona-hero-overlay {
+    opacity: 1;
+    clip-path: none;
+  }
+
+  /* Entrada suave del texto y el menú */
+  .nona-hero-overlay-inner {
+    animation: heroMobileIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Menú en vertical, con botones grandes para el dedo */
+  .nona-hero-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: min(340px, 100%);
+    margin-top: var(--space-lg);
+    font-size: 15px;
+    letter-spacing: 0.06em;
+  }
+  .nona-hero-menu span {
+    display: none;
+  }
+  .nona-hero-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 14px 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nona-hero-menu a:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .nona-hero-menu a::after {
+    content: "→";
+    color: var(--pink);
+  }
+  .nona-hero-menu a:active {
+    color: var(--pink);
+  }
+
+  /* Celular acostado: poca altura, el menú vuelve a ir en fila */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .nona-hero-menu {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: auto;
+      gap: 4px 22px;
+      margin-top: var(--space-md);
+    }
+    .nona-hero-menu a {
+      min-height: 44px;
+      padding: 10px 6px;
+      border: 0 !important;
+    }
+    .nona-hero-menu a::after {
+      display: none;
+    }
+    .nona-hero-overlay-text {
+      display: none;
+    }
+  }
 }
-.hero-mobile:not(.no-anim) .nona-hero-scroll {
-  height: auto;
-}
-.hero-mobile:not(.no-anim) .nona-hero-sticky {
-  position: relative;
-  height: 100svh;
-}
-/* Se quita todo lo de la intro */
-.hero-mobile:not(.no-anim) .nona-hero-prelude,
-.hero-mobile:not(.no-anim) .nona-hero-sidecopy,
-.hero-mobile:not(.no-anim) .nona-hero-center-copy,
-.hero-mobile:not(.no-anim) .nona-hero-progress,
-.hero-mobile:not(.no-anim) .nona-hero-bottom-note {
-  display: none;
-}
-/* Video a pantalla completa + capa oscura; el desenfoque lo da .nona-hero-overlay (backdrop-filter) */
-.hero-mobile:not(.no-anim) .nona-hero-video-frame {
-  width: 100vw;
-  height: 100svh;
-  border: 0;
-  box-shadow: none;
-}
-.hero-mobile:not(.no-anim) .nona-hero-dark-overlay {
-  background: rgba(0, 0, 0, 0.6);
-}
-.hero-mobile:not(.no-anim) .nona-hero-overlay {
-  opacity: 1;
-  clip-path: none;
-}
-/* Entrada suave del texto y el menú (el video ya está de fondo desde el primer momento) */
+
 @keyframes heroMobileIn {
   from {
     opacity: 0;
@@ -755,68 +823,8 @@ html.lenis body {
     transform: none;
   }
 }
-.hero-mobile:not(.no-anim) .nona-hero-overlay-inner {
-  animation: heroMobileIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
 @media (prefers-reduced-motion: reduce) {
-  .hero-mobile:not(.no-anim) .nona-hero-overlay-inner {
-    animation: none;
-  }
-}
-
-/* Menú en vertical, con botones grandes para el dedo */
-.hero-mobile .nona-hero-menu {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-  width: min(340px, 100%);
-  margin-top: var(--space-lg);
-  font-size: 15px;
-  letter-spacing: 0.06em;
-}
-.hero-mobile .nona-hero-menu span {
-  display: none;
-}
-.hero-mobile .nona-hero-menu a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 52px;
-  padding: 14px 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  -webkit-tap-highlight-color: transparent;
-}
-.hero-mobile .nona-hero-menu a:last-child {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-}
-.hero-mobile .nona-hero-menu a::after {
-  content: "→";
-  color: var(--pink);
-}
-.hero-mobile .nona-hero-menu a:active {
-  color: var(--pink);
-}
-
-/* Celular acostado: poca altura, el menú vuelve a ir en fila */
-@media (orientation: landscape) and (max-height: 520px) {
-  .hero-mobile .nona-hero-menu {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: auto;
-    gap: 4px 22px;
-    margin-top: var(--space-md);
-  }
-  .hero-mobile .nona-hero-menu a {
-    min-height: 44px;
-    padding: 10px 6px;
-    border: 0 !important;
-  }
-  .hero-mobile .nona-hero-menu a::after {
-    display: none;
-  }
-  .hero-mobile:not(.no-anim) .nona-hero-overlay-text {
-    display: none;
+  .nona-hero-overlay-inner {
+    animation: none !important;
   }
 }
